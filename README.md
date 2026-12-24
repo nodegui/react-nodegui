@@ -61,6 +61,28 @@ Visit: https://react.nodegui.org for docs.
 
 - <audio data-theme="night" data-src="https://changelog.com/jsparty/96/embed" src="https://cdn.changelog.com/uploads/jsparty/96/js-party-96.mp3" preload="none" class="changelog-episode" controls></audio><p><a href="https://changelog.com/jsparty/96">JS Party 96: Performant Node desktop apps with NodeGUI</a> – Listen on <a href="https://changelog.com/">Changelog.com</a></p>
 
+## SVG
+
+React NodeGUI can render inline SVG trees by serializing SVG-like React components and rendering the result with Qt's SVG widget (`QSvgWidget`).
+
+```jsx
+import React from "react";
+import { Renderer, Svg, Rect, Circle, Path, Window } from "@nodegui/react-nodegui";
+
+const App = () => (
+  <Window>
+    <Svg width={160} height={120} viewBox="0 0 160 120">
+      <Rect x={10} y={10} width={140} height={100} rx={12} fill="#20242a" />
+      <Circle cx={80} cy={60} r={28} fill="#61dafb" />
+      <Path d="M68 60l9 9 18-22" fill="none" stroke="#20242a" strokeWidth={8} />
+    </Svg>
+  </Window>
+);
+
+Renderer.render(<App />);
+```
+
+For complete SVG documents, pass `src`, `buffer`, or `content` to `Svg`.
 
 ## Docs for contributing
 
